@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first three coefficients are one, two and three. In degree one the distinguished first entry and the odd tower both contribute.",
+      "clause": "mixed-weighted",
+      "conclusion": "Every coefficient after multiplication by the product over degrees divisible by four is nonnegative.",
+      "definitions": "The finite coefficient extractor uses the corresponding side spacing, leading monomial weights and tower factors from the pinned displayed definition.",
+      "dependencies": "Finite truncation leaves the compared coefficients unchanged. Weighted rows use the displayed product with the specified spacing.",
+      "hypotheses": "The coefficient is taken from the stated sign specialization of the source series, with the degree bounds in the exact conjecture.",
+      "nonvacuity": "The stated sign choices can all be substituted in the integer series. The explicitly checked low-degree values give an instance of the intended domain.",
+      "quantifiers": "Every degree in the mixed-center family with two negative branches and positive tower.",
+      "scope_and_credit": "Andrews and El Bachraoui give this exact assertion in the frozen source. The finite checks leave the conjecture's unbounded domain intact.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "911356d25d089f07d51714af945ca7b7f84db7ad5101e350306fb9d75edbaece",
+  "repository": "lean4human/L4H-20270101-111616-6A11-TripodMixedWeightedPositive",
+  "reviewer_operation": "site-review-Xe_yp3lpb98XBjVUa4qopxfmoNVEuc_rvh68n2mJCTY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The assigned source proposition concerns every degree in the mixed-center family with two negative branches and positive tower. Every coefficient after multiplication by the product over degrees divisible by four is nonnegative. The first three coefficients are one, two and three. In degree one the distinguished first entry and the odd tower both contribute. The Lean clause preserves those restrictions and makes the corresponding assertion on integer coefficients.",
+  "source_digest": "6bbfea3212153067a692e66ca43d6104af11e837c2cdcb5f781ba5ae3343af5b",
+  "target_id": "proposition"
+}
