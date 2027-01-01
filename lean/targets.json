@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "349920b2b42af75d14468a60744905f85329bb8bf998f532fbff4249798ba09d",
-      "source": {
-        "revision": "60bd092d0db7641af59e408ba4b0aa8158041c88",
-        "path": "README.md",
-        "sha256": "6bbfea3212153067a692e66ca43d6104af11e837c2cdcb5f781ba5ae3343af5b",
-        "authors": [
-          "George E. Andrews",
-          "Mohamed El Bachraoui"
-        ],
-        "locator": "Section 3, page 10, Conjecture 3.6, mixed-center assertion",
-        "prior_credit": "This statement is due to George E. Andrews and Mohamed El Bachraoui."
-      },
       "reading": {
         "en": {
           "statement": "Every coefficient of $(q^4;q^4)_\\infty W_{-1,-1,1}(q)$ is nonnegative.",
@@ -36,7 +23,44 @@
           "title": "混合中心三叉分拆乘积级数的非负性",
           "value": "判定该级数在全部指定次数上的系数性质。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The mixed-center leading exponent gives a different coefficient already in degree one. This target isolates the second of the source's two assertions.",
+        "correspondence": {
+          "conclusion": "Every coefficient of $(q^4;q^4)_\\infty W_{-1,-1,1}(q)$ is nonnegative.",
+          "correspondence": "The mixed-center leading exponent gives a different coefficient already in degree one. This target isolates the second of the source's two assertions.",
+          "definitions": "Use formal series over the integers, with $(u;q)_r=\\prod_{j=0}^{r-1}(1-uq^j)$ and the coefficientwise infinite version. All signs are in $\\{1,-1\\}$. The ordinary family is $F_{a,b,c}=\\sum_{m,n\\ge0}q^{m+n}/((aq;q)_m(bq;q)_n(cq^{m+n+1};q)_\\infty)$. The even and mixed families are obtained by replacing the denominator in this expression by $(aq^2;q^2)_m(bq^2;q^2)_n(cq^{2m+2n+1};q^2)_\\infty$ and the numerator by $q^{2m+2n}$ and $q^{m+2n}$, respectively.",
+          "hypotheses": "All degrees and summation indices are natural numbers. Signs are positive or negative one. Coefficients are integers.",
+          "reviewer": "site-review-Xe_yp3lpb98XBjVUa4qopxfmoNVEuc_rvh68n2mJCTY",
+          "scope": "All quantifiers in the source passage are preserved, including lower bounds on degrees and parity restrictions.",
+          "source_statement": "Every coefficient of $(q^4;q^4)_\\infty W_{-1,-1,1}(q)$ is nonnegative."
+        },
+        "dependencies": "The target imports Mathlib's integer formal power series. All infinite source expressions are read at each coefficient degree by a finite sum and product.",
+        "domains": "All degrees and summation indices are natural numbers. Signs are positive or negative one. Coefficients are integers.",
+        "evidence": {
+          "audit_sha256": "2ffc668d6e20deea124c7469a9eb17e5e43bd2b949cb44e620ff7766e7d7f5b9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "911356d25d089f07d51714af945ca7b7f84db7ad5101e350306fb9d75edbaece"
+        },
+        "nonvacuity": "The constant coefficient of each of the three signed families is one. The stated finite computations reproduce the first eight coefficients.",
+        "preparer": "site-publication-60bd092d0db7641af59e408ba4b0aa8158041c88",
+        "reviewer": "site-review-Xe_yp3lpb98XBjVUa4qopxfmoNVEuc_rvh68n2mJCTY",
+        "source_sha256": "6bbfea3212153067a692e66ca43d6104af11e837c2cdcb5f781ba5ae3343af5b",
+        "target_digest": "349920b2b42af75d14468a60744905f85329bb8bf998f532fbff4249798ba09d"
+      },
+      "source": {
+        "authors": [
+          "George E. Andrews",
+          "Mohamed El Bachraoui"
+        ],
+        "locator": "Section 3, page 10, Conjecture 3.6, mixed-center assertion",
+        "path": "README.md",
+        "prior_credit": "This statement is due to George E. Andrews and Mohamed El Bachraoui.",
+        "revision": "60bd092d0db7641af59e408ba4b0aa8158041c88",
+        "sha256": "6bbfea3212153067a692e66ca43d6104af11e837c2cdcb5f781ba5ae3343af5b"
+      },
+      "state": "ready",
+      "target_digest": "349920b2b42af75d14468a60744905f85329bb8bf998f532fbff4249798ba09d"
     }
   }
 }
