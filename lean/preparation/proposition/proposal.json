@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Both $(q^4;q^4)_\\infty E_{-1,-1,1}(q)$ and $(q^4;q^4)_\\infty W_{-1,-1,1}(q)$ have nonnegative integer coefficients.",
+      "id": "mixed-weighted",
+      "lean_fragment": "wishpool_target_prop",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-60bd092d0db7641af59e408ba4b0aa8158041c88",
+  "reading": {
+    "en": {
+      "contribution": "Determine the coefficient assertion for nonnegativity of the weighted mixed-center tripod series in every degree.",
+      "credit": "This statement is due to George E. Andrews and Mohamed El Bachraoui.",
+      "motivation": "The source compares formal power series for tripods after changing signs in their denominators.",
+      "statement": "Every coefficient of $(q^4;q^4)_\\infty W_{-1,-1,1}(q)$ is nonnegative.",
+      "title": "Nonnegativity of the weighted mixed-center tripod series"
+    },
+    "zh": {
+      "contribution": "判定该级数在全部指定次数上的系数性质。",
+      "credit": "本命题由 George E. Andrews 与 Mohamed El Bachraoui 提出。",
+      "motivation": "原文比较改变分母符号后的三叉分拆形式级数。",
+      "statement": "$(q^4;q^4)_\\infty W_{-1,-1,1}(q)$ 的每一项系数均非负。",
+      "title": "混合中心三叉分拆乘积级数的非负性"
+    }
+  },
+  "repository": "lean4human/L4H-20270101-111616-6A11-TripodMixedWeightedPositive",
+  "review_scope": {
+    "boundary_cases": "The mixed-center leading exponent gives a different coefficient already in degree one. This target isolates the second of the source's two assertions.",
+    "correspondence": {
+      "conclusion": "Every coefficient of $(q^4;q^4)_\\infty W_{-1,-1,1}(q)$ is nonnegative.",
+      "correspondence": "The mixed-center leading exponent gives a different coefficient already in degree one. This target isolates the second of the source's two assertions.",
+      "definitions": "Use formal series over the integers, with $(u;q)_r=\\prod_{j=0}^{r-1}(1-uq^j)$ and the coefficientwise infinite version. All signs are in $\\{1,-1\\}$. The ordinary family is $F_{a,b,c}=\\sum_{m,n\\ge0}q^{m+n}/((aq;q)_m(bq;q)_n(cq^{m+n+1};q)_\\infty)$. The even and mixed families are obtained by replacing the denominator in this expression by $(aq^2;q^2)_m(bq^2;q^2)_n(cq^{2m+2n+1};q^2)_\\infty$ and the numerator by $q^{2m+2n}$ and $q^{m+2n}$, respectively.",
+      "hypotheses": "All degrees and summation indices are natural numbers. Signs are positive or negative one. Coefficients are integers.",
+      "reviewer": "site-review-Xe_yp3lpb98XBjVUa4qopxfmoNVEuc_rvh68n2mJCTY",
+      "scope": "All quantifiers in the source passage are preserved, including lower bounds on degrees and parity restrictions.",
+      "source_statement": "Every coefficient of $(q^4;q^4)_\\infty W_{-1,-1,1}(q)$ is nonnegative."
+    },
+    "dependencies": "The target imports Mathlib's integer formal power series. All infinite source expressions are read at each coefficient degree by a finite sum and product.",
+    "domains": "All degrees and summation indices are natural numbers. Signs are positive or negative one. Coefficients are integers.",
+    "nonvacuity": "The constant coefficient of each of the three signed families is one. The stated finite computations reproduce the first eight coefficients.",
+    "preparer": "site-publication-60bd092d0db7641af59e408ba4b0aa8158041c88",
+    "reviewer": "site-review-Xe_yp3lpb98XBjVUa4qopxfmoNVEuc_rvh68n2mJCTY",
+    "source_sha256": "6bbfea3212153067a692e66ca43d6104af11e837c2cdcb5f781ba5ae3343af5b",
+    "target_digest": "349920b2b42af75d14468a60744905f85329bb8bf998f532fbff4249798ba09d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "George E. Andrews",
+      "Mohamed El Bachraoui"
+    ],
+    "locator": "Section 3, page 10, Conjecture 3.6, mixed-center assertion",
+    "path": "README.md",
+    "prior_credit": "This statement is due to George E. Andrews and Mohamed El Bachraoui.",
+    "revision": "60bd092d0db7641af59e408ba4b0aa8158041c88",
+    "sha256": "6bbfea3212153067a692e66ca43d6104af11e837c2cdcb5f781ba5ae3343af5b"
+  },
+  "source_digest": "6bbfea3212153067a692e66ca43d6104af11e837c2cdcb5f781ba5ae3343af5b",
+  "sources": {
+    "README.md": {
+      "sha256": "6bbfea3212153067a692e66ca43d6104af11e837c2cdcb5f781ba5ae3343af5b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.PowerSeries.Basic\n\nopen scoped BigOperators\n\n/-- In degree t the inverse of 1 - sign * X^step contributes sign^(t/step)\nexactly when step divides t. All steps used below are positive. -/\nnoncomputable def tripodGeometric (sign : ℤ) (step : ℕ) : PowerSeries ℤ :=\n  PowerSeries.mk fun t => if step ∣ t then sign ^ (t / step) else 0\n\n/-- Truncate the formal series past the requested degree. base is the\nside-factor spacing; leftWeight and rightWeight govern the leading monomial. -/\nnoncomputable def tripodTrunc (base leftWeight rightWeight : ℕ) (a b c : ℤ)\n    (degree : ℕ) : PowerSeries ℤ :=\n  ∑ m ∈ Finset.range (degree + 1), ∑ n ∈ Finset.range (degree + 1),\n    (PowerSeries.X : PowerSeries ℤ) ^ (leftWeight * m + rightWeight * n) *\n    (∏ j ∈ Finset.range m, tripodGeometric a (base * (j + 1))) *\n    (∏ j ∈ Finset.range n, tripodGeometric b (base * (j + 1))) *\n    (∏ j ∈ Finset.range (degree + 1), tripodGeometric c (base * (m + n + j) + 1))\n\nnoncomputable def tripodCoeff (base leftWeight rightWeight : ℕ) (a b c : ℤ)\n    (degree : ℕ) : ℤ :=\n  PowerSeries.coeff degree (tripodTrunc base leftWeight rightWeight a b c degree)\n\nnoncomputable def tripodWeightedCoeff (base leftWeight rightWeight productStep : ℕ)\n    (a b c : ℤ) (degree : ℕ) : ℤ :=\n  PowerSeries.coeff degree\n    ((∏ j ∈ Finset.range (degree + 1),\n      (1 - (PowerSeries.X : PowerSeries ℤ) ^ (productStep * (j + 1)))) *\n      tripodTrunc base leftWeight rightWeight a b c degree)\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 ≤ tripodWeightedCoeff 2 1 2 4 (-1) (-1) 1 n\n",
+    "state": "preparing",
+    "target_digest": "349920b2b42af75d14468a60744905f85329bb8bf998f532fbff4249798ba09d"
+  },
+  "target_id": "proposition"
+}
