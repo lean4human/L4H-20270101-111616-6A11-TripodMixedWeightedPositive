@@ -9,5 +9,34 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20270101-111616-6A11-TripodMixedWeightedPositive",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "349920b2b42af75d14468a60744905f85329bb8bf998f532fbff4249798ba09d",
+      "source": {
+        "revision": "60bd092d0db7641af59e408ba4b0aa8158041c88",
+        "path": "README.md",
+        "sha256": "6bbfea3212153067a692e66ca43d6104af11e837c2cdcb5f781ba5ae3343af5b",
+        "authors": [
+          "George E. Andrews",
+          "Mohamed El Bachraoui"
+        ],
+        "locator": "Section 3, page 10, Conjecture 3.6, mixed-center assertion",
+        "prior_credit": "This statement is due to George E. Andrews and Mohamed El Bachraoui."
+      },
+      "reading": {
+        "en": {
+          "statement": "Every coefficient of $(q^4;q^4)_\\infty W_{-1,-1,1}(q)$ is nonnegative.",
+          "title": "Nonnegativity of the weighted mixed-center tripod series",
+          "value": "Determine the coefficient assertion for nonnegativity of the weighted mixed-center tripod series in every degree."
+        },
+        "zh": {
+          "statement": "$(q^4;q^4)_\\infty W_{-1,-1,1}(q)$ 的每一项系数均非负。",
+          "title": "混合中心三叉分拆乘积级数的非负性",
+          "value": "判定该级数在全部指定次数上的系数性质。"
+        }
+      }
+    }
+  }
 }
